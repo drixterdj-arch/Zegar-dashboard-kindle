@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Zegar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html, body { height: 100%; margin: 0; background: #fff; color: #000; }
+body { display: table; width: 100%; font-family: Georgia, "Times New Roman", serif; text-align: center; }
+#wrap { display: table-cell; vertical-align: middle; }
+#time { font-weight: normal; letter-spacing: 0.02em; line-height: 1; white-space: nowrap; }
+#sec { font-size: 0.45em; color: #444; }
+#date { margin-top: 0.4em; font-style: italic; color: #222; }
+#line { width: 40%; margin: 0.5em auto 0; border-top: 2px solid #000; }
+#place { margin-top: 0.5em; letter-spacing: 0.3em; text-transform: uppercase; color: #555; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="time"></div>
+  <div id="date"></div>
+</div>
+<script>
+(function () {
+  var days = ["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
+  var months = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+  var t = document.getElementById("time"), d = document.getElementById("date");
+  var last = "";
+  function z(n) { return n < 10 ? "0" + n : "" + n; }
+  function size() {
+    var w = window.innerWidth || 600, h = window.innerHeight || 800;
+    var base = Math.min(w * 0.27, h * 0.4);
+    t.style.fontSize = base + "px";
+    d.style.fontSize = base * 0.24 + "px";
+  }
+  function tick() {
+    var n = new Date();
+    var key = n.getHours() + ":" + n.getMinutes();
+    if (key === last) { return; }
+    last = key;
+    t.innerHTML = z(n.getHours()) + ":" + z(n.getMinutes());
+    d.innerHTML = days[n.getDay()] + ", " + n.getDate() + " " + months[n.getMonth()] + " " + n.getFullYear();
+  }
+  size(); tick();
+  window.onresize = size;
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
